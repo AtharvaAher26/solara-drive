@@ -66,8 +66,11 @@ const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,si
 scene.add(stars);
 
 // ---------- road math ----------
-const centerX=s=>Math.sin(s*0.0016)*85+Math.sin(s*0.00043+1.7)*150+Math.sin(s*0.0042)*14;
-const roadY=s=>Math.sin(s*0.0011+0.6)*13+Math.sin(s*0.0037)*3.2;
+// Layered bends: visible S-curves from the start, then varied sweepers/hairpin-ish sections.
+const centerX=s=>Math.sin(s*0.0042)*52+Math.sin(s*0.0095)*16
+ +Math.sin(s*0.0013)*70+Math.sin(s*0.00043+1.7)*110;
+const roadY=s=>Math.sin(s*0.0011+0.6)*12+Math.sin(s*0.0037+1.2)*3.4
+ +Math.sin(s*0.0075+0.3)*1.35+Math.sin(s*0.016)*0.35;
 function frame(s){const e=2;const x0=centerX(s-e),x1=centerX(s+e),y0=roadY(s-e),y1=roadY(s+e);
  const tan=new THREE.Vector3(x1-x0,y1-y0,-2*e).normalize();
  const nor=new THREE.Vector3(-tan.z,0,tan.x).normalize(); // right-ish
@@ -157,8 +160,8 @@ const M={
  rail:new THREE.MeshStandardMaterial({color:0xc7cfd8,metalness:.82,roughness:.32}),
  railPost:new THREE.MeshStandardMaterial({color:0x6d757e,metalness:.6,roughness:.55}),
  trunk:new THREE.MeshStandardMaterial({map:barkTex,roughness:1,bumpMap:barkTex,bumpScale:1.4}),
- pine:new THREE.MeshStandardMaterial({map:pineTex,roughness:.96,bumpMap:pineTex,bumpScale:.8}),
- leaf:new THREE.MeshStandardMaterial({map:foliageTex,roughness:.96,bumpMap:foliageTex,bumpScale:.8}),
+ pine:new THREE.MeshStandardMaterial({map:pineTex,roughness:.96,bumpMap:pineTex,bumpScale:1.15,flatShading:true}),
+ leaf:new THREE.MeshStandardMaterial({map:foliageTex,roughness:.96,bumpMap:foliageTex,bumpScale:1.1,flatShading:true}),
  rock:new THREE.MeshStandardMaterial({map:rockTex,roughness:1,bumpMap:rockTex,bumpScale:1.6,flatShading:true}),
  mtn:new THREE.MeshStandardMaterial({map:rockTex,roughness:1,vertexColors:true,bumpMap:rockTex,bumpScale:2}),
  snow:new THREE.MeshStandardMaterial({color:0xf4f8ff,roughness:.8}),
@@ -183,8 +186,8 @@ function blobShadow(r,op=1){const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r
  m.rotation.x=-Math.PI/2;m.position.y=.04;m.renderOrder=1;return m}
 const G={trunk:new THREE.CylinderGeometry(.16,.36,3.4,9),
  branch:new THREE.CylinderGeometry(.05,.13,2.1,6),
- pine:displaced(new THREE.ConeGeometry(1.75,3.4,11,2),.34,101),
- leaf:displaced(new THREE.IcosahedronGeometry(1.55,1),.42,202),
+ pine:displaced(new THREE.ConeGeometry(1.75,3.4,17,5),.72,101),
+ leaf:displaced(new THREE.IcosahedronGeometry(1.55,2),.62,202),
  rock:displaced(new THREE.DodecahedronGeometry(1.35,0),.5,303),
  post:new THREE.BoxGeometry(.17,.78,.14),lampPole:new THREE.CylinderGeometry(.08,.13,6.4,8),
  lampHead:new THREE.BoxGeometry(1.5,.16,.4),box:new THREE.BoxGeometry(1,1,1),
@@ -304,9 +307,11 @@ function buildChunk(idx){
     dummy.position.set(p.x+Math.sin(a)*.8*sc,gy+(2.7+k*.45)*sc,p.z+Math.cos(a)*.8*sc);
     dummy.updateMatrix();branches.setMatrixAt(bi++,dummy.matrix)}
    if(isPine){
-    for(let k=0;k<4;k++){const t=k/3,layerSc=sc*(1.18-t*.62);
-     dummy.rotation.set(0,rot+k*.7,0);dummy.scale.set(layerSc,sc*(1.02-t*.18),layerSc);
-     dummy.position.set(p.x,gy+(3.1+k*1.55)*sc,p.z);dummy.updateMatrix();
+    const lean=(r()-.5)*.22,leanZ=(r()-.5)*.22;
+    for(let k=0;k<4;k++){const t=k/3,layerSc=sc*(1.2-t*.6)*(.82+r()*.42);
+     dummy.rotation.set(lean+(r()-.5)*.18,rot+k*.7+r()*.8,leanZ+(r()-.5)*.18);
+     dummy.scale.set(layerSc*(.78+r()*.5),sc*(.9-t*.14)*(.82+r()*.45),layerSc*(.78+r()*.5));
+     dummy.position.set(p.x+(r()-.5)*1.15*sc+lean*k*sc,gy+(3.0+k*(1.32+r()*.42))*sc,p.z+(r()-.5)*1.15*sc+leanZ*k*sc);dummy.updateMatrix();
      pines.setMatrixAt(pi,dummy.matrix);
      tcol.setHSL(.36+r()*.03,.42,.5+r()*.28);pines.setColorAt(pi,tcol);pi++}
     for(let k=0;k<6;k++)zero(leafs,li++);
@@ -315,7 +320,7 @@ function buildChunk(idx){
     const cy=gy+4.5*sc;
     for(let k=0;k<6;k++){const a=k/6*6.28+rot,rad=k===0?0:(1.05+r()*.75)*sc;
      const cs=sc*(k===0?1.5:.92+r()*.5);
-     dummy.rotation.set(r()*.6,r()*6.3,r()*.6);dummy.scale.set(cs,cs*.82,cs);
+     dummy.rotation.set(r()*.9,r()*6.3,r()*.9);dummy.scale.set(cs*(.72+r()*.65),cs*(.58+r()*.62),cs*(.72+r()*.65));
      dummy.position.set(p.x+Math.cos(a)*rad,cy+(k===0?.85:(r()-.25)*1.5)*sc,p.z+Math.sin(a)*rad);
      dummy.updateMatrix();leafs.setMatrixAt(li,dummy.matrix);
      tcol.setHSL(.27+r()*.07,.48,.52+r()*.34);leafs.setColorAt(li,tcol);li++}
