@@ -26,5 +26,15 @@ Serve the folder with any static server (ES modules need http, not file://):
 5 original car bodies, paint colors + custom picker, liveries, finishes
 (gloss/matte/metallic/pearl), wheel styles, quality presets. Saved in localStorage.
 
-Built with Three.js (vendored in `vendor/`). All geometry, textures and names are
-original/procedural.
+## Features
+- Driving physics: speed-sensitive steering, drift model, suspension,
+  body roll/pitch, wet-weather grip, traffic collisions
+- Settings: steering sensitivity, volume, camera shake, FPS counter,
+  reduce motion, high-contrast HUD, large text; adaptive resolution
+- First-run tutorial, best-distance save, loading + error states
+
+See [CHANGELOG.md](CHANGELOG.md) and [QA.md](QA.md).
+
+Built with Three.js (vendored in `vendor/`, MIT license). All geometry,
+textures, names and sounds are original/procedural. No login, no tracking;
+settings and best distance are stored only in your browser (localStorage).

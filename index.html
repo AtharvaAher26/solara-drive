@@ -6,12 +6,21 @@
 </head><body>
 <canvas id="game"></canvas>
 <div id="vignette"></div>
+<div id="loading"><div class="loadBox"><div class="loadTitle">SOLARA<span>DRIVE</span></div>
+<div class="loadBar"><div id="loadFill"></div></div><p id="loadMsg">Building the route…</p></div></div>
+<div id="tutorial" class="hidden"><h2>How to drive</h2>
+<p><b>W / ↑</b> accelerate &nbsp; <b>S / ↓</b> brake &amp; reverse<br>
+<b>A D / ← →</b> steer &nbsp; <b>SPACE</b> handbrake drift<br>
+<b>C</b> camera &nbsp; <b>P</b> photo mode &nbsp; <b>T</b> time &nbsp; <b>R</b> weather<br>
+<b>M</b> sound &nbsp; <b>Esc</b> pause &amp; garage</p>
+<p class="tutTip">Ease off before bends. Rain and snow reduce grip. Checkpoints every 1 km — how far can you go?</p>
+<button id="tutBtn">Got it — drive</button></div>
 
 <div id="hud" class="hidden">
   <div id="topbar">
     <div class="pill" id="biomePill">🌲 Pinehaven Forest</div>
     <div class="pill" id="distPill">0.00 km</div>
-    <div class="pill" id="checkPill">Checkpoint 1.0 km</div>
+    <div class="pill" id="checkPill">Checkpoint 1.0 km</div><div class="pill hidden" id="fpsPill">60 FPS</div>
   </div>
   <canvas id="minimap" width="170" height="170"></canvas>
   <div id="toast"></div>
@@ -45,11 +54,20 @@
       <section><h3>Livery</h3><div id="liveryRow" class="row"></div></section>
       <section><h3>Finish</h3><div id="finishRow" class="row"></div></section>
       <section><h3>Wheels</h3><div id="wheelRow" class="row"></div></section>
+      <section><h3>Settings</h3>
+        <label class="setRow">Steering sensitivity <input type="range" id="sensRange" min="60" max="150" value="100"></label>
+        <label class="setRow">Engine volume <input type="range" id="volRange" min="0" max="100" value="70"></label>
+        <div class="row" id="setRow"></div>
+        <button class="chip" id="restartBtn">↺ Restart route</button>
+        <button class="chip" id="helpBtn">? How to drive</button>
+      </section>
       <section><h3>World</h3>
         <div class="row" id="timeRow"></div><div class="row" id="weatherRow"></div><div class="row" id="qualityRow"></div>
       </section>
     </div>
+    <p class="best" id="bestLine"></p>
     <p class="controls">W A S D / arrows drive · SPACE handbrake drift · C camera · P photo mode · T time of day · R weather · M engine sound · Esc menu<br>Mobile: on-screen pedals &amp; steering.</p>
+    <p class="credits">SOLARA DRIVE v2.0.0 · Original game by Atharva Aher · Built with Three.js (MIT) · All cars, places, textures &amp; sounds are original/procedural · No login, no tracking, progress saved only in your browser.</p>
   </div>
 </div>
 <script type="module" src="js/game.js"></script>
