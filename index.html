@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SOLARA DRIVE — Endless Scenic Driving</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head><body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="pill" id="biomePill">🌲 Pinehaven Forest</div>
+    <div class="pill" id="distPill">0.00 km</div>
+    <div class="pill" id="checkPill">Checkpoint 1.0 km</div>
+  </div>
+  <canvas id="minimap" width="170" height="170"></canvas>
+  <div id="toast"></div>
+  <div id="speedo">
+    <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="dial"/><g id="ticks"></g>
+    <line id="needle" x1="100" y1="100" x2="100" y2="30"/><circle cx="100" cy="100" r="9" class="hub"/></svg>
+    <div id="speedNum">0</div><div id="speedUnit">km/h</div><div id="gear">N</div>
+  </div>
+  <div id="driftTag">DRIFT</div>
+  <div id="hint">W/↑ drive · A D steer · SPACE drift · C camera · P photo · T time · R weather · Esc menu</div>
+</div>
+
+<div id="touch">
+  <div class="tleft"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+  <div class="tright"><button data-k="drift">DRIFT</button><button data-k="brake">BRAKE</button><button data-k="gas" class="gas">GAS</button></div>
+</div>
+
+<div id="photoBar" class="hidden">
+  <span>📷 PHOTO MODE — drag to orbit · scroll/pinch zoom</span>
+  <button id="snapBtn">Save PNG</button><button id="exitPhoto">Exit (P)</button>
+</div>
+
+<div id="menu">
+  <div class="panel">
+    <h1>SOLARA<span>DRIVE</span></h1>
+    <p class="tag">Endless scenic driving. Forest, towns, lake, mountains, coast &amp; bridges — no finish line, no login.</p>
+    <button id="startBtn">▶ &nbsp;START ENGINE</button>
+    <div class="grid">
+      <section><h3>Car body</h3><div id="bodyRow" class="row"></div></section>
+      <section><h3>Paint</h3><div id="colorRow" class="row"></div><input type="color" id="paintPick" value="#e63329"></section>
+      <section><h3>Livery</h3><div id="liveryRow" class="row"></div></section>
+      <section><h3>Finish</h3><div id="finishRow" class="row"></div></section>
+      <section><h3>Wheels</h3><div id="wheelRow" class="row"></div></section>
+      <section><h3>World</h3>
+        <div class="row" id="timeRow"></div><div class="row" id="weatherRow"></div><div class="row" id="qualityRow"></div>
+      </section>
+    </div>
+    <p class="controls">W A S D / arrows drive · SPACE handbrake drift · C camera · P photo mode · T time of day · R weather · M engine sound · Esc menu<br>Mobile: on-screen pedals &amp; steering.</p>
+  </div>
+</div>
+<script type="module" src="js/game.js"></script>
+</body></html>
