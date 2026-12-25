@@ -24,7 +24,27 @@ Serve the folder with any static server (ES modules need http, not file://):
 
 ## Customization
 5 original car bodies, paint colors + custom picker, liveries, finishes
-(gloss/matte/metallic/pearl), wheel styles, quality presets. Saved in localStorage.
+(gloss/matte/metallic/pearl), wheel styles, quality presets
+(Low / Medium / High / Ultra). Saved in localStorage.
+
+## Graphics (High / Ultra only, mobile-safe caps)
+Heavy effects switch on only at High/Ultra; Low/Medium render as before.
+1. Detailed car body — panel gaps, projector lenses, mesh grille, plate,
+   fin antenna, wipers, treaded tyres. This is a detailed **procedural
+   placeholder**: no photoscanned model is bundled (a CC0/CC-BY scan with
+   credits can replace the body later).
+2. Clearcoat metallic-flake paint (flake normal + roughness maps).
+3. Dynamic reflections — a cube camera at the car refreshes paint/glass/
+   water/chrome env maps several times a second.
+4. Parallax occlusion mapping on asphalt, rock and gravel.
+5. Leaf translucency — backlit foliage glow + wrap light.
+6. Cascaded shadows — tight near cascade around the car + wide far cascade.
+7. Ripple water — animated layered ripple normals.
+8. Volumetric smoke — soft growing billboard puffs (drift / exhaust / dust).
+9. Heat haze — rising shimmer behind the car (post pass).
+10. God rays — radial light shafts toward the sun (post pass).
+11. Motion blur — radial speed blur, car centre stays sharp (post pass;
+    screen-space approximation, not a per-object velocity buffer).
 
 ## Features
 - Driving physics: speed-sensitive steering, drift model, suspension,

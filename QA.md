@@ -5,6 +5,8 @@
 - [x] Headless Chromium screenshots: forest day, town day, mountain golden
 - [x] No console page errors in headless run (only Three.js Clock deprecation)
 - [x] GitHub Pages returns HTTP 200 after deploy
+- [x] v2.1.0 headless Chromium (Ultra, golden lake + day forest): post pass,
+  cube reflections, cascaded shadows render, no page errors
 
 ## Manual playtest (real GPU / phone)
 - [ ] Launch feel: 0–100 km/h brisk, top speed ~230 km/h

@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.0 — 2026-12-25
+- 11 car-graphics techniques at High/Ultra (new Ultra preset; Low/Medium
+  unchanged, pixel-ratio caps keep mobile safe): detailed procedural car
+  body (placeholder for a photoscanned body — none bundled), clearcoat
+  metallic-flake paint, dynamic cube-camera reflections, parallax occlusion
+  road/rock/gravel, leaf translucency, cascaded (near+far) shadows, ripple
+  water, volumetric smoke puffs, heat haze, god rays, radial motion blur.
+
 ## v2.0.0 — 2026-12-23
 - Major graphics overhaul: extruded-profile cars with glasshouse, interior,
   detailed wheels/brakes/lights; layered foliage trees; detailed houses;
